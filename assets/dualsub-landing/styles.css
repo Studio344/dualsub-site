@@ -74,6 +74,7 @@ body{background-image:radial-gradient(720px 420px at 50% -80px,rgba(255,227,110,
 .wm-prime{color:#00a8e1;font-weight:800;font-size:16px;letter-spacing:.01em;position:relative;padding-bottom:5px}
 .wm-prime::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:5px;border-bottom:2.5px solid #00a8e1;border-radius:0 0 50% 50%/0 0 100% 100%}
 .wm-disney{font-weight:800;font-size:16px;color:#f2f5fa}
+.wm-youtube{color:#ff0033;font-weight:800;font-size:16px;letter-spacing:-.01em}
 .chip-note{font-size:12.5px;color:var(--muted);font-weight:600}
 @media(max-width:760px){
   .micro{font-size:14.5px}
