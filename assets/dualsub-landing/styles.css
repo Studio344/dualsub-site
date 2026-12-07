@@ -11,7 +11,10 @@
 /* Only the source demo viewport is visible; original marketing headline is excluded. */
 .subtitle-crop{position:relative;aspect-ratio:1132 / 262;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#07090f}.subtitle-crop img{position:absolute;width:113.0742%;max-width:none;height:auto;left:-6.5371%;top:-133.5878%;border:0;border-radius:0}
 
-@media(max-width:760px){.subtitle-crop{aspect-ratio:600 / 262}.subtitle-crop img{width:213.3333%;left:-56.6667%;top:-133.5878%}.settings-crop{position:relative;aspect-ratio:552 / 800;overflow:hidden;max-width:380px;margin-inline:auto;border-radius:10px}.settings-crop img{position:absolute;width:231.8841%;max-width:none;height:auto;left:-121.0145%;top:0;border:0;border-radius:0}}
+@media(max-width:760px){.subtitle-crop{aspect-ratio:600 / 262}.subtitle-crop img{width:213.3333%;left:-56.6667%;top:-133.5878%}}
+/* Settings popup capture (1580×1320): capped at 838px wide so it is no taller than the old 16:10 screen
+   (1120×700); the caption follows the same width. On mobile the whole popup is shown at full width. */
+.settings-visual.wrap{max-width:838px}
 
 /* Phase 1 additions: card hover, nav-cta hover, annual badge, plan assurance. */
 .benefit,.plan{transition:border-color .2s,transform .2s}
