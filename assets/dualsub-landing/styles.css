@@ -11,7 +11,10 @@
 /* Only the source demo viewport is visible; original marketing headline is excluded. */
 .subtitle-crop{position:relative;aspect-ratio:1132 / 262;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#07090f}.subtitle-crop img{position:absolute;width:113.0742%;max-width:none;height:auto;left:-6.5371%;top:-133.5878%;border:0;border-radius:0}
 
-@media(max-width:760px){.subtitle-crop{aspect-ratio:600 / 262}.subtitle-crop img{width:213.3333%;left:-56.6667%;top:-133.5878%}.settings-crop{position:relative;aspect-ratio:552 / 800;overflow:hidden;max-width:380px;margin-inline:auto;border-radius:10px}.settings-crop img{position:absolute;width:231.8841%;max-width:none;height:auto;left:-121.0145%;top:0;border:0;border-radius:0}}
+@media(max-width:760px){.subtitle-crop{aspect-ratio:600 / 262}.subtitle-crop img{width:213.3333%;left:-56.6667%;top:-133.5878%}}
+/* Settings popup capture (1580×1320): capped at 838px wide so it is no taller than the old 16:10 screen
+   (1120×700); the caption follows the same width. On mobile the whole popup is shown at full width. */
+.settings-visual.wrap{max-width:838px}
 
 /* Phase 1 additions: card hover, nav-cta hover, annual badge, plan assurance. */
 .benefit,.plan{transition:border-color .2s,transform .2s}
@@ -34,12 +37,17 @@ body{background-image:radial-gradient(720px 420px at 50% -80px,rgba(255,227,110,
 .compat .compat-chip{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);border-radius:999px;padding:8px 18px}
 .compat .desktop-tag{margin-top:2px}
 .player-frame{border:1px solid rgba(255,255,255,.13);border-radius:20px;background:#0a0e17;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.02),0 24px 80px rgba(255,227,110,.07);overflow:hidden}
-/* Hero player: shows only a bokeh strip of subtitle-display.png (x 340-856 / y 354-470, 516x116, above its burned-in subtitles)
-   and draws the subtitles as HTML text. width = 1280/516, left = -340/516, top = -354/116 (top % is of the frame height). */
-.player-screen{position:relative;overflow:hidden;aspect-ratio:1120 / 252;background:#000;container-type:inline-size}
-.player-screen img{display:block;position:absolute;width:248.062%;max-width:none;height:auto;left:-65.8915%;top:-305.1724%;border:0;border-radius:0}
+/* Hero player: the Welcome-page scene video (960x540, 16:9) with the subtitles drawn as HTML text on top.
+   hero-video.js shows one .demo-pair at a time in step with the video. */
+.player-screen{position:relative;overflow:hidden;aspect-ratio:16 / 9;background:#000;container-type:inline-size}
+.hero-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .player-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.07)}
-.player-toggle{width:0;height:0;border-left:11px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent;flex-shrink:0}
+.player-toggle{position:relative;width:32px;height:32px;margin:-6px -6px -6px -8px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;flex-shrink:0}
+.player-toggle::before{content:"";position:absolute;left:11px;top:9px;width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.player-toggle.is-playing::before{left:10px;top:9px;width:4px;height:14px;border:0;background:currentColor;box-shadow:7px 0 0 currentColor}
+.player-toggle:hover{background:rgba(255,255,255,.08)}
+.player-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.player-progress-fill{transition:width .1s linear}
 .player-progress{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
 .player-progress-fill{display:block;height:100%;width:58%;background:var(--yellow);border-radius:99px}
 .player-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);flex-shrink:0}
@@ -115,14 +123,13 @@ body{background-image:radial-gradient(720px 420px at 50% -80px,rgba(255,227,110,
 /* The player is 60px wider than the 1120px column on each side (.hero centres it). */
 .hero .product-visual{margin-top:48px;width:min(1240px,calc(100vw - 64px))}
 
-/* Subtitle demo: four pairs x 3.2s = 12.8s loop. Each pair is fully shown for ~2.94s, then cuts to the next
-   (no overlap). Pair 1 is visible at 0%, so first paint and still captures always show it.
-   Pairs 2-4 use negative delays so every pair runs on the same phase from the first frame. */
-.demo-pair{position:absolute;inset:0;opacity:0;animation:demo-sub 12.8s linear infinite}
-.demo-pair:nth-of-type(2){animation-delay:-9.6s}
-.demo-pair:nth-of-type(3){animation-delay:-6.4s}
-.demo-pair:nth-of-type(4){animation-delay:-3.2s}
-@keyframes demo-sub{0%,23%{opacity:1}24%,99%{opacity:0}100%{opacity:1}}
+/* Subtitle demo: five pairs, each starting at the video frame in data-from (24fps: 0 / 46 / 82 / 164 / 217,
+   same cue frames as the Welcome page). Without the script only the first pair is shown (over the playing video);
+   with it (.is-synced) the pair under the current frame gets .is-active. Cuts are hard, as in a real subtitle track. */
+.demo-pair{position:absolute;inset:0;opacity:0}
+.demo-pair[data-from="0"]{opacity:1}
+.player-screen.is-synced .demo-pair{opacity:0}
+.player-screen.is-synced .demo-pair.is-active{opacity:1}
 .demo-lines{position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;gap:8px}
 /* Subtitle size follows the frame width: 2.42% of it (27px at 1120, 30px at 1240), never below 16px,
    so the two lines and the language tag still fit when the frame narrows to ~700px. */
@@ -130,14 +137,12 @@ body{background-image:radial-gradient(720px 420px at 50% -80px,rgba(255,227,110,
 .demo-top{color:#fff}
 .demo-bottom{color:var(--yellow)}
 .demo-tag{position:absolute;top:14px;left:16px;padding:3px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(0,0,0,.38);font-size:12px;line-height:1.6;font-weight:600;letter-spacing:.04em;color:rgba(242,245,250,.72)}
-@media(prefers-reduced-motion:reduce){.demo-pair{animation:none}.demo-pair:nth-of-type(1){opacity:1}}
+/* The 16:9 video is shown at up to its native width (960px) so it is not upscaled; the frame stays centred in the hero. */
+.hero .player-frame{max-width:960px;margin-inline:auto}
 
 @media(max-width:760px){
   .hero .product-visual{width:100%;margin-top:36px}
-  /* Frame 620:252; strip x 440-725 / y 354-470 (285x116) of the source image. */
-  .player-screen{aspect-ratio:620 / 252}
-  .player-screen img{width:449.1228%;left:-154.386%}
-  .demo-lines{bottom:8%;gap:5px}
-  .demo-line{padding:1px 9px 2px;border-radius:4px;font-size:15px}
+  .demo-lines{bottom:7%;gap:4px}
+  .demo-line{padding:1px 8px 2px;border-radius:4px;font-size:clamp(12px,3.9cqw,15px);white-space:normal;max-width:92%;text-align:center}
   .demo-tag{top:8px;left:10px;padding:1px 8px;font-size:10.5px}
 }
