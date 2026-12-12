@@ -22,9 +22,30 @@
 .nav-cta{transition:background .15s}
 .nav-cta:hover{background:rgba(255,255,255,.05);text-decoration:none}
 .annual-badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--yellow);color:#1d1803;font-size:12px;font-weight:800;vertical-align:2px;white-space:nowrap}
-/* Limited-time offer note inside the Pro card (SAVE33, until 2027-01-21). Reuses the chip border tone and accent; no new colors. */
-.offer-note{margin-top:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.75;color:var(--muted)}
-.offer-note a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+/* SAVE33 limited-time banner above the plan cards (until 2027-01-21): filled yellow, dark ink, shimmer sweep + pulsing badge. Motion stops under prefers-reduced-motion. */
+.offer-banner{position:relative;overflow:hidden;isolation:isolate;max-width:850px;margin:0 auto 24px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px 30px;padding:24px 28px;border-radius:var(--radius);background:linear-gradient(120deg,#ffe36e 0%,#ffd84a 55%,#ffe98a 100%);color:#1d1803;box-shadow:0 18px 50px rgba(255,227,110,.22),inset 0 0 0 2px rgba(29,24,3,.08)}
+.offer-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(-45deg,rgba(29,24,3,.045) 0 10px,transparent 10px 22px);pointer-events:none}
+.offer-banner::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;z-index:-1;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.65) 50%,transparent 100%);transform:translateX(-120%) skewX(-12deg);animation:offer-shimmer 4.5s ease-in-out 1s infinite;pointer-events:none}
+.offer-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-right:30px;border-right:2px dashed rgba(29,24,3,.28)}
+.offer-badge{display:inline-block;padding:3px 12px;border-radius:999px;background:#1d1803;color:#ffe36e;font-size:12.5px;font-weight:800;letter-spacing:.06em;white-space:nowrap;animation:offer-pulse 2s ease-out infinite}
+.offer-big{display:flex;align-items:baseline;gap:6px;margin-top:4px;line-height:1;font-weight:900;letter-spacing:-.02em}
+.offer-pct{font-size:56px}
+.offer-off{font-size:26px;letter-spacing:.02em}
+.offer-sub{font-size:13px;font-weight:700;opacity:.82}
+.offer-body p{font-size:15px;line-height:1.8;font-weight:600}
+.offer-body strong{font-weight:900}
+.offer-code{display:inline-block;padding:0 8px;margin:0 2px;border:2px dashed #1d1803;border-radius:6px;background:rgba(255,255,255,.45);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;line-height:1.5}
+.offer-cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:14px;padding:10px 22px;border-radius:999px;background:#1d1803;color:#ffe36e;font-size:15px;font-weight:800;box-shadow:0 6px 0 rgba(29,24,3,.22);transition:transform .15s,box-shadow .15s,background .15s}
+.offer-cta:hover{text-decoration:none;background:#2e2706;transform:translateY(-2px);box-shadow:0 8px 0 rgba(29,24,3,.22)}
+.offer-cta:active{transform:translateY(1px);box-shadow:0 3px 0 rgba(29,24,3,.22)}
+.offer-arrow{display:inline-block;transition:transform .15s}
+.offer-cta:hover .offer-arrow{transform:translate(3px,-3px)}
+.offer-banner a:focus-visible{outline:3px solid #1d1803;outline-offset:3px}
+@keyframes offer-shimmer{0%{transform:translateX(-120%) skewX(-12deg)}45%,100%{transform:translateX(320%) skewX(-12deg)}}
+@keyframes offer-pulse{0%{box-shadow:0 0 0 0 rgba(29,24,3,.45)}70%,100%{box-shadow:0 0 0 9px rgba(29,24,3,0)}}
+@media(max-width:760px){.offer-banner{grid-template-columns:1fr;gap:16px;padding:22px 20px}.offer-head{padding-right:0;padding-bottom:16px;border-right:0;border-bottom:2px dashed rgba(29,24,3,.28)}.offer-pct{font-size:48px}.offer-body p{font-size:14.5px}.offer-cta{display:flex;justify-content:center;width:100%}}
+@media(prefers-reduced-motion:reduce){.offer-banner::after{display:none}.offer-badge,.offer-cta,.offer-arrow{animation:none;transition:none}.offer-cta:hover,.offer-cta:active,.offer-cta:hover .offer-arrow{transform:none}}
+@media(forced-colors:active){.offer-banner{border:2px solid CanvasText}.offer-badge,.offer-cta{border:1px solid CanvasText}.offer-banner a:focus-visible{outline-color:Highlight}}
 .plan-assurance{list-style:none;padding:0;max-width:850px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-size:14px;color:var(--muted)}
 .plan-assurance li::before{content:"\2713";color:var(--yellow);font-weight:800;margin-right:8px}
 @media(max-width:760px){html{scroll-padding-top:96px}.plan-assurance{justify-content:flex-start}}
