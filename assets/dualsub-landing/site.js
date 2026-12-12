@@ -5,7 +5,8 @@
    - .stage        → --p 0..1 as the hero screen scrolls toward the middle (tilt flattens)
    - .fill-line    → --fill 0..1 as each statement line crosses the viewport
    - .header       → .is-scrolled after the first 40px
-   - .tile         → --mx / --my follow the pointer for the spotlight */
+   - .tile         → --mx / --my follow the pointer for the spotlight
+   - .feat-video   → plays only while on screen; stays paused under reduced motion */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -53,6 +54,21 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     frame();
+
+    // Feature-card demo videos loop like GIFs: frozen on the first frame under reduced motion,
+    // otherwise paused while off screen so only visible cards decode.
+    var featVideos = Array.prototype.slice.call(document.querySelectorAll('.feat-video'));
+    if (reduce) {
+      featVideos.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    } else if ('IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+          else e.target.pause();
+        });
+      }, { threshold: 0.1 });
+      featVideos.forEach(function (v) { vio.observe(v); });
+    }
 
     if (!reduce && window.matchMedia('(hover: hover)').matches) {
       Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (tile) {

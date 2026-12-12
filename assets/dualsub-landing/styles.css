@@ -185,38 +185,41 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .viz{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:180px}
 @media(max-width:900px){.tile,.tile-wide,.tile-narrow{grid-column:1 / -1;min-height:0}}
 
-/* Viz 1: lines hide and come back, as with the keyboard toggle. */
-.viz-toggle{flex-direction:column;gap:10px;border-radius:18px;background:linear-gradient(180deg,#151827,#0b0c13);border:1px solid var(--line)}
-.viz-toggle .vl{padding:4px 14px;border-radius:6px;background:rgba(0,0,0,.6);font-family:var(--f-jp);font-weight:700;font-size:clamp(15px,1.6vw,21px)}
-.viz-toggle .vl-1{color:#fff;animation:hide1 6s infinite}
-.viz-toggle .vl-2{color:var(--sub);animation:hide2 6s infinite}
+/* Feature media: each card's picture sits in its own "screen" (window bar, light rim, black glass,
+   inner shadow) so it reads as a capture, clearly separate from the card surface around it. */
+.fm{position:relative;width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:#020306;overflow:hidden;box-shadow:0 0 0 6px rgba(255,255,255,.035),0 28px 60px -28px rgba(0,0,0,.95)}
+.fm-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:linear-gradient(180deg,#262a3b,#1b1e2c);border-bottom:1px solid rgba(255,255,255,.12)}
+.fm-bar i{width:9px;height:9px;border-radius:50%}
+.fm-bar i:nth-child(1){background:#ff6159}.fm-bar i:nth-child(2){background:#ffbd2e}.fm-bar i:nth-child(3){background:#28c941}
+.fm-body{position:relative;overflow:hidden}
+.fm-body::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 14px 28px -14px rgba(0,0,0,.85),inset 0 -14px 28px -14px rgba(0,0,0,.6)}
+
+/* Screenshot crops: the full image is scaled and shifted inside a box with the crop's aspect ratio
+   (width = image width / crop width, offsets = crop origin / crop size), so no extra files are needed. */
+.fm-crop img{position:absolute;max-width:none;height:auto}
+.fm-subs{aspect-ratio:640 / 250}
+.fm-subs img{width:200%;left:-50%;top:-142.4%}        /* subtitle-display.png 1280×800, crop 640×250 at 320,356 */
+.fm-cc{aspect-ratio:574 / 313}
+.fm-cc img{width:275.261%;left:-88.153%;top:-235.463%} /* settings-screen.png 1580×1240, crop 574×313 at 506,737 */
+
+/* Viz 1: the demo video loops like a GIF; the lines hide and come back, as with the keyboard toggle. */
+.fm-video{aspect-ratio:16 / 9}
+.feat-video{width:100%;height:100%;object-fit:cover}
+.fm-video .vl-stack{position:absolute;left:0;right:0;bottom:24%;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fm-video .vl{padding:3px 12px;border-radius:6px;background:rgba(0,0,0,.62);font-family:var(--f-jp);font-weight:700;font-size:clamp(14px,1.5vw,20px)}
+.fm-video .vl-1{color:#fff;animation:hide1 6s infinite}
+.fm-video .vl-2{color:var(--sub);animation:hide2 6s infinite}
 @keyframes hide1{0%,30%{opacity:1;filter:none}36%,62%{opacity:.08;filter:blur(6px)}68%,100%{opacity:1;filter:none}}
 @keyframes hide2{0%,62%{opacity:1;filter:none}68%,92%{opacity:.08;filter:blur(6px)}98%,100%{opacity:1;filter:none}}
-.viz-toggle .keys{position:absolute;right:16px;bottom:14px;display:flex;gap:6px}
+.fm-video .keys{position:absolute;right:12px;bottom:12px;z-index:1;display:flex;gap:6px}
 .key{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:linear-gradient(180deg,#2a2e40,#1a1d2a);border:1px solid rgba(255,255,255,.14);box-shadow:0 3px 0 #0a0b11;font-family:var(--f-display);font-size:13px;font-weight:700;color:var(--ink)}
-.viz-toggle .key{font-size:18px;animation:press 6s infinite}
+.fm-video .key{font-size:18px;animation:press 6s infinite}
 @keyframes press{0%,30%,40%,62%,72%,100%{transform:none;box-shadow:0 3px 0 #0a0b11}33%,37%,65%,69%{transform:translateY(3px);box-shadow:0 0 0 #0a0b11;background:var(--sub);color:#1d1803}}
-.viz-toggle .tag{position:absolute;left:14px;bottom:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--mute)}
+.fm-video .tag{position:absolute;left:12px;bottom:12px;z-index:1;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.6);font-size:12px;color:var(--ink)}
+@media(max-width:600px){.fm-video .vl-stack{bottom:32%}.fm-video .tag{font-size:11px;padding:3px 10px}.fm-video .key{min-width:28px;height:28px;font-size:15px}}
 
-/* Viz 2: top and bottom lines styled independently. */
-.viz-style{flex-direction:column;gap:14px}
-.viz-style .vl{font-family:var(--f-jp);font-weight:700;line-height:1.2;padding:4px 14px;border-radius:6px;background:rgba(0,0,0,.55)}
-.viz-style .vl-1{font-size:clamp(16px,1.6vw,22px);color:#fff}
-.viz-style .vl-2{font-size:clamp(24px,2.6vw,36px);color:var(--sub);animation:breathe 5s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.06)}}
-.swatches{display:flex;gap:8px}
-.swatches i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.2)}
-.swatches i:nth-child(1){background:#fff}.swatches i:nth-child(2){background:var(--sub);border-color:#fff}.swatches i:nth-child(3){background:#7dd3fc}.swatches i:nth-child(4){background:#f9a8d4}
-
-/* Viz 3: caption notes being cleaned out. */
-.viz-cc{flex-wrap:wrap;align-content:center;gap:10px;font-family:var(--f-display);font-size:clamp(15px,1.5vw,19px);font-weight:600}
-.viz-cc span{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.viz-cc .cut{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--rose);text-decoration-thickness:2px;animation:cut 5s infinite}
-.viz-cc .cut:nth-child(2){animation-delay:.3s}.viz-cc .cut:nth-child(3){animation-delay:.6s}
-.viz-cc .keep{color:#1d1803;background:var(--sub);border-color:var(--sub)}
-@keyframes cut{0%,50%{opacity:1}65%,85%{opacity:.25;transform:scale(.94)}100%{opacity:1}}
-
-/* Viz 4: a device with signals that never leave it. */
+/* Viz 4: a device with signals that never leave it (CSS drawing, shown in the same screen frame). */
+.fm-local{display:grid;place-items:center;min-height:300px;background:radial-gradient(60% 70% at 50% 50%,#121626,#05060b)}
 .viz-local .device{position:relative;width:150px;height:150px;display:grid;place-items:center;border-radius:36px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,#1b1f30,#0d0f17)}
 .viz-local .device::before,.viz-local .device::after{content:"";position:absolute;inset:-26px;border-radius:52px;border:1px dashed rgba(255,227,110,.35);animation:ring 4s ease-in-out infinite}
 .viz-local .device::after{inset:-54px;border-radius:70px;border-color:rgba(255,227,110,.15);animation-delay:.6s}
