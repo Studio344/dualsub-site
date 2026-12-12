@@ -22,6 +22,9 @@
 .nav-cta{transition:background .15s}
 .nav-cta:hover{background:rgba(255,255,255,.05);text-decoration:none}
 .annual-badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--yellow);color:#1d1803;font-size:12px;font-weight:800;vertical-align:2px;white-space:nowrap}
+/* Limited-time offer note inside the Pro card (SAVE33, until 2027-01-21). Reuses the chip border tone and accent; no new colors. */
+.offer-note{margin-top:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.75;color:var(--muted)}
+.offer-note a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .plan-assurance{list-style:none;padding:0;max-width:850px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-size:14px;color:var(--muted)}
 .plan-assurance li::before{content:"\2713";color:var(--yellow);font-weight:800;margin-right:8px}
 @media(max-width:760px){html{scroll-padding-top:96px}.plan-assurance{justify-content:flex-start}}
