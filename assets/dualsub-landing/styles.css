@@ -94,8 +94,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,227,110,.6)}80%,100%{box-shadow:0 0 0 10px rgba(255,227,110,0)}}
 
 /* The headline is a subtitle pair: first line white, second line yellow, each with its own cue. */
-.hero h1{margin:28px auto 0;font-family:var(--f-display);font-weight:800;font-size:clamp(44px,10.6vw,168px);line-height:1.02;letter-spacing:-.045em}
-html[lang="en"] .hero h1{font-size:clamp(42px,8.6vw,146px);letter-spacing:-.05em;line-height:.98}
+.hero h1{margin:28px auto 0;font-family:var(--f-display);font-weight:800;font-size:clamp(33px,7.6vw,120px);line-height:1.02;letter-spacing:-.045em}
+html[lang="en"] .hero h1{font-size:clamp(31px,6.2vw,104px);letter-spacing:-.05em;line-height:.98}
 .hero h1 .cue{display:block;overflow:hidden;padding:.04em .05em .08em}
 .hero h1 .cue>span{display:inline-block;animation:cue 1.1s var(--ease) both}
 .hero h1 .cue-2>span{color:var(--sub);animation-delay:.28s;text-shadow:0 0 60px rgba(255,227,110,.25)}
@@ -153,7 +153,7 @@ html[lang="en"] .hero h1{font-size:clamp(42px,8.6vw,146px);letter-spacing:-.05em
 
 /* ---------- Section rhythm ---------- */
 .section{padding-block:clamp(110px,16vw,220px)}
-.h2{font-family:var(--f-display);font-weight:800;font-size:clamp(36px,6.4vw,100px);line-height:1.06;letter-spacing:-.045em}
+.h2{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.4vw,84px);line-height:1.06;letter-spacing:-.045em}
 html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .sub{margin-top:22px;max-width:30em;font-size:clamp(16px,1.4vw,19px);color:var(--mute)}
 .reveal{transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -161,7 +161,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 
 /* ---------- Statement (benefits) ---------- */
 /* Each line fills from dim to bright as it crosses the viewport (--fill from site.js). */
-.statement .h2{font-size:clamp(38px,8vw,132px)}
+.statement .h2{font-size:clamp(30px,5.8vw,92px)}
 .fill-line{--fill:1;display:block;width:fit-content;background:linear-gradient(90deg,var(--ink) 0 calc(var(--fill) * 100%),var(--dim) calc(var(--fill) * 100%) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .js .fill-line{--fill:0}
 .pairs{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
@@ -311,7 +311,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .last{position:relative;padding-block:clamp(120px,18vw,240px);text-align:center;overflow:hidden;isolation:isolate}
 .last::before{content:"";position:absolute;left:50%;bottom:-40%;z-index:-1;width:min(1400px,160vw);aspect-ratio:2 / 1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,227,110,.28),rgba(110,123,255,.18) 55%,transparent);filter:blur(30px);animation:pulse 8s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.08);opacity:.8}}
-.last .h2{font-size:clamp(40px,8.4vw,140px)}
+.last .h2{font-size:clamp(31px,6vw,96px)}
 .last .h2 .cue-2{display:block;color:var(--sub)}
 .last .btn{margin-top:44px}
 .last .micro{margin-top:16px;font-size:13px;color:var(--mute)}
