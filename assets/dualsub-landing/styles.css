@@ -262,42 +262,39 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 
 /* ---------- Features: one feature per stage ---------- */
 .features-head,.plans-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px}
-/* Apple-style: each feature gets its own stage, stacked with a lot of air between them. The screen
-   is the hero of each stage; a large headline and a short line of copy sit with it.
-   - .feat-wide  → copy centred above a screen that spans the full .wrap measure (01, 04)
-   - .feat-split → copy and screen side by side on the shared 5:7 split; .feat-flip mirrors it (02, 03)
+/* One feature per row, copy and screen side by side, alternating left and right (.feat-flip puts the
+   screen first). Both columns are equal halves of the .wrap measure, so the screen stays modest and
+   the copy column carries a short spec list (.feat-spec) under the paragraph.
    Each screen grows from 90% to full size as it scrolls up into view (--p from site.js, 0 → 1). */
-.feats{display:grid;gap:clamp(120px,14vw,200px);margin-top:var(--head-gap)}
-.feat{display:grid;gap:clamp(36px,4.5vw,64px)}
-.feat-n{display:block;margin-bottom:18px;font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sub)}
-.feat h3{font-family:var(--f-display);font-weight:800;line-height:1.1;letter-spacing:-.04em}
-.feat p{margin-top:20px;max-width:34em;color:var(--mute);font-size:clamp(16px,1.35vw,19px)}
-.feat-wide .feat-copy{max-width:46em;margin-inline:auto;text-align:center}
-.feat-wide h3{font-size:clamp(30px,4.2vw,60px)}
-.feat-wide p{margin-inline:auto}
-.feat-split{grid-template-columns:var(--split);column-gap:var(--split-gap);align-items:center}
-.feat-split h3{font-size:clamp(28px,3.4vw,48px)}
-.feat-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feats{display:grid;gap:clamp(72px,8vw,120px);margin-top:var(--head-gap)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(40px,5vw,80px);align-items:center}
+.feat-n{display:block;margin-bottom:14px;font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sub)}
+.feat h3{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3vw,42px);line-height:1.1;letter-spacing:-.04em}
+.feat p{margin-top:16px;max-width:34em;color:var(--mute);font-size:clamp(15px,1.2vw,17px)}
 .feat-flip .feat-copy{order:2}
+/* Spec list: a label on the left, the facts from the paragraph as chips on the right. */
+.feat-spec{display:grid;margin:24px 0 0;border-top:1px solid var(--line)}
+.feat-spec>div{display:grid;grid-template-columns:minmax(7.5em,auto) 1fr;gap:6px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.feat-spec dt{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.feat-spec dd{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.chip{display:inline-flex;align-items:baseline;gap:.5em;padding:3px 11px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.03);font-size:13px;line-height:1.6;color:var(--ink);white-space:nowrap}
+.chip code{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:.92em;color:var(--sub)}
+.chip-hi{border-color:rgba(255,227,110,.45);background:rgba(255,227,110,.08);color:var(--sub)}
+.chip-off{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(255,79,139,.7)}
 .feat-stage{--p:1;position:relative;transform-origin:50% 30%;transform:scale(calc(.9 + var(--p) * .1));opacity:calc(.3 + var(--p) * .7)}
 .js .feat-stage{--p:0}
 .feat-stage::before{content:"";position:absolute;inset:6% 8% -4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(110,123,255,.26),rgba(255,227,110,.10) 55%,transparent);filter:blur(50px);opacity:var(--p)}
-.feat-wide .fm{border-radius:22px}
 .viz{position:relative}
 @media(max-width:1100px){
-  .feat-split,.feat-flip{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr}
   .feat-flip .feat-copy{order:0}
-  .feat-wide .feat-copy{margin-inline:0;text-align:left}
-  .feat-wide p{margin-inline:0}
-  .feat-wide h3,.feat-split h3{font-size:clamp(28px,5.6vw,48px)}
+  .feat-stage{max-width:720px}
 }
+@media(max-width:600px){.feat-spec>div{grid-template-columns:1fr}.chip{white-space:normal}}
 
-/* Feature media: each card's picture sits in its own "screen" (window bar, light rim, black glass,
-   inner shadow) so it reads as a capture, clearly separate from the card surface around it. */
+/* Feature media: each picture sits in its own "screen" (light rim, black glass, inner shadow) so it
+   reads as a capture, clearly separate from the page around it. No window bar. */
 .fm{position:relative;width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:#020306;overflow:hidden;box-shadow:0 0 0 6px rgba(255,255,255,.035),0 28px 60px -28px rgba(0,0,0,.95)}
-.fm-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:linear-gradient(180deg,#262a3b,#1b1e2c);border-bottom:1px solid rgba(255,255,255,.12)}
-.fm-bar i{width:9px;height:9px;border-radius:50%}
-.fm-bar i:nth-child(1){background:#ff6159}.fm-bar i:nth-child(2){background:#ffbd2e}.fm-bar i:nth-child(3){background:#28c941}
 .fm-body{position:relative;overflow:hidden;aspect-ratio:16 / 9}
 .fm-body::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 14px 28px -14px rgba(0,0,0,.85),inset 0 -14px 28px -14px rgba(0,0,0,.6)}
 
@@ -311,7 +308,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 /* Viz 1: the demo video loops like a GIF; the lines hide and come back, as with the keyboard toggle. */
 .feat-video{width:100%;height:100%;object-fit:cover}
 .fm-video .vl-stack{position:absolute;left:0;right:0;bottom:24%;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
-/* Overlay type is sized to the frame (cqw), so it stays in proportion on the full-width stage. */
+/* Overlay type is sized to the frame (cqw), so it stays in proportion at any screen width. */
 .fm-video{container-type:inline-size}
 .fm-video .vl{padding:.15em .6em;border-radius:6px;background:rgba(0,0,0,.62);font-family:var(--f-jp);font-weight:700;font-size:clamp(14px,2.4cqw,32px)}
 .fm-video .vl-1{color:#fff;animation:hide1 6s infinite}
@@ -375,9 +372,9 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .offer-badge{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--rose);color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em;animation:badge 1.8s ease-in-out infinite}
 @keyframes badge{50%{transform:scale(1.08) rotate(-3deg)}}
 .offer-big{display:flex;align-items:flex-end;gap:.08em;margin-top:8px;font-family:var(--f-display);font-weight:900;line-height:.82;letter-spacing:-.06em}
-.offer-pct{font-size:clamp(84px,12vw,176px);background:linear-gradient(100deg,var(--sub) 0%,var(--sub) 38%,#fff 48%,var(--sub) 58%,var(--ember) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.6s ease-in-out infinite}
+.offer-pct{font-size:clamp(60px,7.5vw,112px);background:linear-gradient(100deg,var(--sub) 0%,var(--sub) 38%,#fff 48%,var(--sub) 58%,var(--ember) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.6s ease-in-out infinite}
 @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-.offer-off{padding-bottom:.12em;font-size:clamp(30px,4vw,56px);color:var(--ink)}
+.offer-off{padding-bottom:.12em;font-size:clamp(22px,2.6vw,38px);color:var(--ink)}
 .offer-sub{margin-top:14px;font-size:14px;color:var(--mute)}
 .offer-body p{font-size:clamp(15px,1.4vw,18px);line-height:1.85}
 .offer-body strong{color:var(--sub)}
@@ -387,15 +384,18 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .offer-cta:hover .offer-arrow{transform:translate(3px,-3px)}
 @media(max-width:760px){.offer-in{grid-template-columns:1fr}.offer-in::before,.offer-in::after{display:none}}
 
+/* Pricing type scale, top down: the 33% ticket figure is the one large accent, the section heading
+   and the plan prices sit a step below it, close to each other. */
+.plans-head .h2{font-size:clamp(30px,4.8vw,72px)}
 .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--panel-gap);margin-top:var(--panel-gap)}
 .plan{position:relative;display:flex;flex-direction:column;gap:18px;padding:var(--panel-pad);border:1px solid var(--line);border-radius:var(--panel-r);background:var(--screen);overflow:hidden}
 .plan.pro{border-color:rgba(255,227,110,.45);background:radial-gradient(100% 70% at 100% 0%,rgba(255,227,110,.14),transparent 60%),var(--screen)}
 .plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.plan h3{font-family:var(--f-display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.plan h3{font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.02em}
 .plan-tag{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--mute)}
 .pro .plan-tag{border-color:rgba(255,227,110,.4);color:var(--sub)}
-.price{font-family:var(--f-display);font-weight:800;font-size:clamp(64px,7vw,104px);line-height:.9;letter-spacing:-.06em}
-.price small{margin-left:8px;font-size:clamp(16px,1.5vw,20px);font-weight:600;letter-spacing:0;color:var(--mute)}
+.price{font-family:var(--f-display);font-weight:800;font-size:clamp(44px,4.6vw,68px);line-height:.95;letter-spacing:-.05em}
+.price small{margin-left:8px;font-size:clamp(15px,1.3vw,18px);font-weight:600;letter-spacing:0;color:var(--mute)}
 .pro .price{color:var(--sub)}
 .plan .note{color:var(--mute);font-size:14.5px}
 .annual-badge{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:var(--sub);color:#1d1803;font-size:12px;font-weight:800;white-space:nowrap}
