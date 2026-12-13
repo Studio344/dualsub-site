@@ -312,12 +312,12 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .pro-band-copy{grid-area:copy}.pro-band-act{grid-area:act}
 /* Pro band visual: a product shot. A browser window (with the extension's yellow badge in the
    toolbar) floats in a soft backlight, tilted a little in space, with a rim light, a drop shadow and
-   a pool of light under it. Its screen is the hero's own live-action footage: at rest it holds the
-   night waterfront frame at 9.6s (the `#t=9.6` media fragment), with the line spoken there in the
-   standard two-line form (Japanese white over English yellow). Hovering the band plays the night
-   scene (muted, looping from frame 164 to the end, the subtitle following the hero's cues); leaving
-   returns to the still. The window chrome and the ∞ chip are inline SVG layered over and under the
-   video (.pb-back / .pb-screen / .pb-front share the 280×196 box). Reduced motion: never plays. */
+   a pool of light under it. Its screen is a still frame of the hero's live-action footage (the night
+   waterfront at ~9.55s, proband-night.jpg) with the line spoken there in the standard two-line form
+   (Japanese white over English yellow). Hovering the band slowly pushes in on the still (Ken Burns,
+   1 → 1.06 over 3s) while the window turns toward the viewer. The window chrome and the ∞ chip are
+   inline SVG layered over and under the image (.pb-back / .pb-screen / .pb-front share the 280×196
+   box). Reduced motion: nothing moves. */
 .pro-band-art{grid-area:art;width:clamp(200px,23vw,264px);perspective:900px}
 .pb-stage{position:relative;transform:rotateY(-14deg) rotateX(4deg);transform-origin:50% 60%;transition:transform .8s var(--ease)}
 .pb-stage svg{display:block;width:100%;height:auto;overflow:visible}
@@ -325,15 +325,13 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .pro-band-art g{transition:transform .8s var(--ease)}
 /* Screen opening in the 280×196 viewBox: x 20–260, y 36–168, bottom corners r=8. */
 .pb-screen{position:absolute;left:7.1429%;top:18.3673%;width:85.7143%;height:67.3469%;overflow:hidden;border-radius:0 0 3.3333% 3.3333%/0 0 6.0606% 6.0606%;background:#07080d;container-type:inline-size}
-.pb-video{display:block;width:100%;height:100%;object-fit:cover}
+.pb-still{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%;transition:transform 1.2s var(--ease)}
+.pro-band:hover .pb-still{transform:scale(1.06);transition:transform 3s cubic-bezier(.25,.1,.25,1)}
 .pb-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 18%,rgba(255,255,255,.1) 30%,transparent 44%);box-shadow:inset 0 0 24px rgba(0,0,0,.45);pointer-events:none}
 .pb-pair{position:absolute;left:0;right:0;bottom:7%;display:flex;flex-direction:column;align-items:center;gap:2.4cqw;font-family:var(--f-jp);font-size:4.4cqw;line-height:1.4;font-weight:700;white-space:nowrap}
 .pb-pair>span{padding:.05em .55em .12em;border-radius:.35em;background:rgba(6,7,10,.8)}
 .pb-s1{color:#fff}
 .pb-s2{color:var(--sub)}
-.pb-early{display:none}
-.pb-screen.is-early .pb-early{display:flex}
-.pb-screen.is-early .pb-late{display:none}
 .pro-band:hover .pb-stage{transform:rotateY(-4deg) rotateX(1deg)}
 .pro-band:hover .pb-chip{transform:translate(2px,-4px)}
 @media(max-width:1000px){.pro-band{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy art" "act act"}.pro-band-act{justify-self:start;justify-items:start}}
@@ -550,4 +548,5 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
   .pairs li:hover .dial{scale:none}
   .pro-band:hover .pro-band-art g{transform:none}
   .pro-band:hover .pb-stage{transform:rotateY(-14deg) rotateX(4deg)}
+  .pro-band:hover .pb-still{transform:none}
 }

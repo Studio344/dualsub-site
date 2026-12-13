@@ -6,8 +6,7 @@
    - .header       → .is-scrolled after the first 40px
    - .feat-stage   → --p 0..1 as each feature screen rises into view (grows from 90% to full size)
    - .glyph        → --mx/--my follow the pointer (hover spotlight on the benefit panels)
-   - .feat-video   → plays only while on screen; stays paused under reduced motion
-   - .pb-video     → Pro band screen: plays only while the band is hovered, else holds its still */
+   - .feat-video   → plays only while on screen; stays paused under reduced motion */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -82,39 +81,6 @@
         });
       }, { threshold: 0.1 });
       featVideos.forEach(function (v) { vio.observe(v); });
-    }
-
-    // Pro band screen: at rest the video holds the night-waterfront still (src ends in #t=9.6).
-    // While a mouse or pen is over the band it plays muted from there to the end, then loops over
-    // the night scene (frame 164 onward at 24fps), the subtitle pair following the hero's cues
-    // (164 "Finally, some quiet." / 217 "I wanted to bring you here."). Leaving pauses and
-    // returns to the still. Touch never triggers it; under reduced motion it never plays.
-    var band = document.querySelector('.pro-band');
-    var bandVideo = band && band.querySelector('.pb-video');
-    if (bandVideo && !reduce) {
-      var bandScreen = bandVideo.parentNode;
-      var STILL = 9.6, LOOP_FROM = 164 / 24, LATE_FROM = 217 / 24;
-      var hovering = false;
-      var playBand = function () { var p = bandVideo.play(); if (p && p.catch) p.catch(function () {}); };
-      var syncCue = function () { bandScreen.classList.toggle('is-early', hovering && bandVideo.currentTime < LATE_FROM); };
-      bandVideo.addEventListener('timeupdate', syncCue);
-      bandVideo.addEventListener('ended', function () {
-        if (!hovering) return;
-        bandVideo.currentTime = LOOP_FROM;
-        playBand();
-      });
-      band.addEventListener('pointerenter', function (e) {
-        if (e.pointerType === 'touch') return;
-        hovering = true;
-        playBand();
-      });
-      band.addEventListener('pointerleave', function () {
-        if (!hovering) return;
-        hovering = false;
-        bandVideo.pause();
-        bandVideo.currentTime = STILL;
-        syncCue();
-      });
     }
   }
 
