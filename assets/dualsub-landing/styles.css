@@ -26,6 +26,9 @@
   --deal-deep:#e8365f;
   --on-deal:#2a0711;
   --deal-rgb:255,92,122;
+  /* Text white inside the SAVE33 area: the page --ink is a warm cream that reads faintly yellow next
+     to the rose, so the ticket's "OFF" and copy use a white with a breath of rose instead. */
+  --deal-ink:#fff4f6;
   /* One brand accent: the subtitle yellow (the rose --deal above is reserved for the time-limited
      SAVE33 offer and goes away with it). Every glow that is not yellow is "haze", the neutral,
      slightly cool white of a projector beam, so no second brand hue competes with the yellow. */
@@ -92,6 +95,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
 .btn-sub:hover{box-shadow:0 18px 60px -12px rgba(255,216,74,.8)}
 .btn-deal{background:var(--deal);color:var(--on-deal);box-shadow:0 10px 40px -10px rgba(var(--deal-rgb),.55)}
 .btn-deal:hover{box-shadow:0 18px 60px -12px rgba(var(--deal-rgb),.8)}
+/* Keyboard focus inside the SAVE33 area rings in rose, not the global yellow. */
+.btn-deal:focus-visible,.offer :focus-visible{outline-color:var(--deal)}
 .btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid rgba(255,255,255,.16)}
 .btn-ghost:hover{background:rgba(255,255,255,.09)}
 .btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
@@ -310,7 +315,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
    note and above the video, so buyers need not scroll to the plans. Same 1040px measure as the video
    below so the band and the screen read as one column; it joins the hero load sequence after the
    note. Same facts and purchase URL as the SAVE33 ticket below; the plans section stays as is. */
-.pro-band{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"copy art act";align-items:center;gap:20px clamp(24px,4vw,64px);max-width:1040px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;animation:rise 1s .95s var(--ease) both;padding:var(--panel-pad);border:1px solid rgba(255,216,74,.4);border-radius:var(--panel-r);background:radial-gradient(90% 140% at 0% 0%,rgba(255,216,74,.12),transparent 60%),var(--screen)}
+.pro-band{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"copy art act";align-items:center;gap:20px clamp(24px,4vw,64px);max-width:1040px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;animation:rise 1s .95s var(--ease) both;padding:var(--panel-pad);border:1px solid rgba(255,216,74,.4);border-radius:var(--panel-r);background:radial-gradient(90% 140% at 0% 0%,rgba(255,216,74,.12),transparent 60%),radial-gradient(45% 130% at 100% 100%,rgba(var(--deal-rgb),.09),transparent 65%),var(--screen)}
 .pro-band-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--mute)}
 .pro-band-tag{padding:2px 12px;border-radius:999px;background:var(--sub);color:var(--on-sub);font-family:var(--f-display);font-size:12px;font-weight:800;letter-spacing:.04em}
 .pro-band-deal{font-weight:700;color:var(--deal)}
@@ -320,7 +325,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .pro-band-price{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15px;color:var(--mute)}
 .pro-band-price b{color:var(--sub);font-family:var(--f-display);font-size:1.15em}
 .pro-band-act{display:grid;justify-items:center;gap:10px;text-align:center}
-.pro-band-more{font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,216,74,.6);text-underline-offset:4px}
+.pro-band-more{font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(var(--deal-rgb),.6);text-underline-offset:4px}
 .pro-band-fine{font-size:12px;color:var(--mute)}
 .pro-band-copy{grid-area:copy}.pro-band-act{grid-area:act}
 /* Pro band visual: a product shot. A browser window (with the extension's yellow badge in the
@@ -478,9 +483,9 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .offer-big{display:flex;align-items:flex-end;gap:.08em;margin-top:8px;font-family:var(--f-display);font-weight:800;line-height:.82;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .offer-pct{font-size:clamp(60px,7.5vw,112px);background:linear-gradient(100deg,var(--deal) 0%,var(--deal) 38%,#fff 48%,var(--deal) 58%,var(--deal-deep) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.6s ease-in-out infinite}
 @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-.offer-off{padding-bottom:.12em;font-size:clamp(22px,2.6vw,38px);color:var(--ink)}
+.offer-off{padding-bottom:.12em;font-size:clamp(22px,2.6vw,38px);color:var(--deal-ink)}
 .offer-sub{margin-top:14px;font-size:14px;color:var(--mute)}
-.offer-body p{font-size:clamp(15px,1.4vw,18px);line-height:1.85}
+.offer-body p{font-size:clamp(15px,1.4vw,18px);line-height:1.85;color:var(--deal-ink)}
 .offer-body strong{color:var(--deal)}
 .offer-code{display:inline-block;margin:0 2px;padding:0 10px;border:1.5px dashed var(--deal);border-radius:8px;font-family:var(--f-display);letter-spacing:.08em;color:var(--deal)}
 .offer-cta{margin-top:24px;background:var(--deal);color:var(--on-deal);box-shadow:0 10px 40px -10px rgba(var(--deal-rgb),.55)}
