@@ -6,6 +6,7 @@
    - .fill-line    → --fill 0..1 as each statement line crosses the viewport
    - .header       → .is-scrolled after the first 40px
    - .feat-stage   → --p 0..1 as each feature screen rises into view (grows from 90% to full size)
+   - .glyph        → --mx/--my follow the pointer (hover spotlight on the benefit panels)
    - .feat-video   → plays only while on screen; stays paused under reduced motion */
 (function () {
   'use strict';
@@ -61,6 +62,18 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     frame();
+
+    // Benefit panels: the hover spotlight follows the pointer. Under reduced motion it stays put
+    // (centred on the top edge, from the CSS defaults).
+    if (!reduce) {
+      Array.prototype.slice.call(document.querySelectorAll('.glyph')).forEach(function (g) {
+        g.addEventListener('pointermove', function (e) {
+          var r = g.getBoundingClientRect();
+          g.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+          g.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+        });
+      });
+    }
 
     // Feature-card demo videos loop like GIFs: frozen on the first frame under reduced motion,
     // otherwise paused while off screen so only visible cards decode.
