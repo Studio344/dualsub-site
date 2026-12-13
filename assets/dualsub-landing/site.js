@@ -3,7 +3,6 @@
    is simply visible). Under prefers-reduced-motion nothing moves: all states jump to their end values.
    - .reveal       → gets .is-in when it enters the viewport (IntersectionObserver)
    - .stage        → --p 0..1 as the hero screen scrolls toward the middle (tilt flattens)
-   - .fill-line    → --fill 0..1 as each statement line crosses the viewport
    - .header       → .is-scrolled after the first 40px
    - .feat-stage   → --p 0..1 as each feature screen rises into view (grows from 90% to full size)
    - .glyph        → --mx/--my follow the pointer (hover spotlight on the benefit panels)
@@ -19,13 +18,11 @@
   function init() {
     var header = document.querySelector('.header');
     var stage = document.querySelector('.stage');
-    var lines = Array.prototype.slice.call(document.querySelectorAll('.fill-line'));
     var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
     var featStages = Array.prototype.slice.call(document.querySelectorAll('.feat-stage'));
 
     if (reduce || !('IntersectionObserver' in window)) {
       reveals.forEach(function (el) { el.classList.add('is-in'); });
-      lines.forEach(function (el) { el.style.setProperty('--fill', '1'); });
       featStages.forEach(function (el) { el.style.setProperty('--p', '1'); });
       if (stage) stage.style.setProperty('--p', '1');
     } else {
@@ -47,10 +44,6 @@
         var r = stage.getBoundingClientRect();
         // 0 while the screen's top sits at the bottom 85% of the viewport, 1 once it reaches 20%.
         stage.style.setProperty('--p', clamp((vh * 0.85 - r.top) / (vh * 0.65)).toFixed(3));
-      }
-      for (var i = 0; i < lines.length; i++) {
-        var b = lines[i].getBoundingClientRect();
-        lines[i].style.setProperty('--fill', clamp((vh * 0.9 - b.top) / (vh * 0.45)).toFixed(3));
       }
       for (var j = 0; j < featStages.length; j++) {
         var f = featStages[j].getBoundingClientRect();
