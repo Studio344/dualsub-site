@@ -310,39 +310,24 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .pro-band-more{font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,227,110,.6);text-underline-offset:4px}
 .pro-band-fine{font-size:12px;color:var(--mute)}
 .pro-band-copy{grid-area:copy}.pro-band-act{grid-area:act}
-/* Pro band illustration: a line-drawn screen carrying two subtitle lines (white + yellow),
-   two speech bubbles (A / あ) for the two languages, and an ∞ badge for "no daily limit".
-   It moves only on hover; reduced motion holds it still. */
-.pro-band-art{grid-area:art;width:clamp(170px,19vw,224px);color:var(--ink)}
-.pro-band-art svg{display:block;width:100%;height:auto;overflow:visible}
-.pro-band-art g,.pro-band-art circle{transition:transform .6s var(--ease)}
-.pb-tv rect,.pb-tv path{fill:none;stroke:rgba(245,243,236,.5);stroke-width:1.6;stroke-linecap:round}
-.pb-tv rect{fill:rgba(255,255,255,.025)}
-.pb-hill{fill:none;stroke:var(--dim);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.pb-sun{fill:none;stroke:rgba(255,227,110,.55);stroke-width:1.6}
-.pb-play circle{fill:rgba(7,8,12,.6);stroke:rgba(245,243,236,.7);stroke-width:1.6}
-.pb-play path{fill:var(--ink)}
-.pb-l1 rect{fill:rgba(245,243,236,.88)}
-.pb-l2 rect{fill:var(--sub)}
-.pb-b1 path{fill:var(--screen);stroke:rgba(245,243,236,.6);stroke-width:1.6;stroke-linejoin:round}
-.pb-b2 path{fill:var(--sub);stroke:var(--sub);stroke-width:1.6;stroke-linejoin:round}
-.pro-band-art text{font-family:var(--f-display);font-size:15px;font-weight:800;text-anchor:middle}
-.pb-b1 text{fill:var(--ink)}
-.pb-b2 text{fill:var(--on-sub);font-size:14px}
-.pb-inf circle{fill:var(--screen);stroke:var(--sub);stroke-width:1.8}
-.pb-inf path{fill:none;stroke:var(--sub);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pb-spark path{fill:rgba(255,227,110,.75)}
-.pb-inf{transform-origin:196px 132px}
-.pb-spark{transform-origin:130px 60px}
-.pro-band:hover .pb-b1{transform:translate(-2px,-4px)}
-.pro-band:hover .pb-b2{transform:translate(3px,-3px)}
-.pro-band:hover .pb-l1{transform:translateY(-2px)}
-.pro-band:hover .pb-l2{transform:translateY(2px)}
-.pro-band:hover .pb-sun{transform:translateY(-4px)}
-.pro-band:hover .pb-inf{transform:rotate(-8deg) scale(1.06)}
-.pro-band:hover .pb-spark{transform:scale(1.08)}
+/* Pro band visual: a rendered product shot rather than an icon. A browser window (with the
+   extension's yellow badge in the toolbar) floats in a warm backlight, tilted a little in space,
+   with a rim light, a drop shadow and a pool of light on the "table" under it. On its screen, a
+   dusk scene from a film (layered hills, a city line, the sun on the water, two figures on a pier)
+   carries the product's own two subtitle lines, white over yellow. A glass ∞ chip floats at the
+   corner for "no daily limit". Drawn inline (CSP allows no external art); the tilt eases flat and
+   the chip lifts only on hover, and reduced motion holds every part still. */
+.pro-band-art{grid-area:art;width:clamp(200px,23vw,264px);perspective:900px}
+.pro-band-art svg{display:block;width:100%;height:auto;overflow:visible;transform:rotateY(-14deg) rotateX(4deg);transform-origin:50% 60%;transition:transform .8s var(--ease)}
+.pro-band-art g{transition:transform .8s var(--ease)}
+.pro-band-art text{font-family:var(--f-display);font-size:11px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:rgba(5,6,10,.7);stroke-width:2.4px;stroke-linejoin:round}
+.pb-s1{fill:#fbf9f2;letter-spacing:-.01em}
+.pb-s2{fill:var(--sub);font-family:var(--f-jp);font-size:10.5px}
+.pro-band:hover .pro-band-art svg{transform:rotateY(-4deg) rotateX(1deg)}
+.pro-band:hover .pb-chip{transform:translate(2px,-4px)}
+.pro-band:hover .pb-subs{transform:translateY(-1px)}
 @media(max-width:1000px){.pro-band{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy art" "act act"}.pro-band-act{justify-self:start;justify-items:start}}
-@media(max-width:860px){.pro-band{grid-template-columns:1fr;grid-template-areas:"art" "copy" "act"}.pro-band-art{width:180px}.pro-band-act{justify-self:stretch;justify-items:stretch}.pro-band-act .btn{white-space:normal}}
+@media(max-width:860px){.pro-band{grid-template-columns:1fr;grid-template-areas:"art" "copy" "act"}.pro-band-art{width:min(100%,280px)}.pro-band-act{justify-self:stretch;justify-items:stretch}.pro-band-act .btn{white-space:normal}}
 
 /* ---------- Features: one feature per stage ---------- */
 .features-head,.plans-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px}
@@ -553,5 +538,6 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
   .feat-stage{--p:1!important}
   .pairs li:hover .glyph,.pairs li:hover .gp-subs,.gp-scene,.pairs li:hover .gp-scene{transform:none}
   .pairs li:hover .dial{scale:none}
-  .pro-band:hover .pro-band-art g,.pro-band:hover .pro-band-art circle{transform:none}
+  .pro-band:hover .pro-band-art g{transform:none}
+  .pro-band:hover .pro-band-art svg{transform:rotateY(-14deg) rotateX(4deg)}
 }
