@@ -315,7 +315,24 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
    note and above the video, so buyers need not scroll to the plans. Same 1040px measure as the video
    below so the band and the screen read as one column; it joins the hero load sequence after the
    note. Same facts and purchase URL as the SAVE33 ticket below; the plans section stays as is. */
-.pro-band{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"copy art act";align-items:center;gap:20px clamp(24px,4vw,64px);max-width:1040px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;animation:rise 1s .95s var(--ease) both;padding:var(--panel-pad);border:1px solid rgba(255,216,74,.4);border-radius:var(--panel-r);background:radial-gradient(90% 140% at 0% 0%,rgba(255,216,74,.12),transparent 60%),radial-gradient(45% 130% at 100% 100%,rgba(var(--deal-rgb),.09),transparent 65%),var(--screen)}
+/* Rich surface so the band stands apart from the plain dark sections around it: a warm amber-gold
+   ground (yellow = Pro) lit from the top left, a fine diagonal satin texture (::before), a glass top
+   edge, and a 2px gold rim drawn as a gradient border (bright at the lit corner, deeper gold around).
+   Rose stays only as a glow behind the SAVE33 action column on the right. Hover only: the rim glow
+   brightens and a soft light sweeps once across the surface (::after); off under reduced motion. */
+.pro-band{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"copy art act";align-items:center;gap:20px clamp(24px,4vw,64px);max-width:1040px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;animation:rise 1s .95s var(--ease) both;padding:var(--panel-pad);border:2px solid transparent;border-radius:var(--panel-r);
+  background:
+    radial-gradient(70% 120% at 0% 0%,rgba(255,216,74,.26),transparent 62%) padding-box,
+    radial-gradient(60% 90% at 46% 110%,rgba(255,170,60,.16),transparent 70%) padding-box,
+    radial-gradient(36% 110% at 100% 50%,rgba(var(--deal-rgb),.13),transparent 70%) padding-box,
+    linear-gradient(135deg,#2a2109 0%,#18140a 38%,#100e0c 70%,#0f0d13 100%) padding-box,
+    linear-gradient(135deg,#fff1a8 0%,#ffd84a 18%,rgba(255,216,74,.55) 42%,rgba(200,150,40,.5) 70%,#ffd84a 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,246,200,.28),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 -40px 80px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,216,74,.08),0 30px 90px -30px rgba(255,200,60,.38),0 40px 70px -40px rgba(0,0,0,.9);
+  transition:box-shadow .6s var(--ease)}
+.pro-band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,236,170,.035) 0 1px,transparent 1px 7px),linear-gradient(180deg,rgba(255,250,220,.07),transparent 30%);-webkit-mask:radial-gradient(120% 140% at 0% 0%,#000 30%,transparent 85%);mask:radial-gradient(120% 140% at 0% 0%,#000 30%,transparent 85%)}
+.pro-band::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,240,180,.12) 48%,transparent 60%);transform:translateX(-100%);opacity:0;transition:transform 1.4s var(--ease),opacity .6s}
+.pro-band:hover{box-shadow:inset 0 1px 0 rgba(255,246,200,.4),inset 0 0 0 1px rgba(0,0,0,.35),inset 0 -40px 80px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,216,74,.18),0 34px 110px -26px rgba(255,200,60,.55),0 40px 70px -40px rgba(0,0,0,.9)}
+.pro-band:hover::after{transform:translateX(100%);opacity:1}
 .pro-band-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--mute)}
 .pro-band-tag{padding:2px 12px;border-radius:999px;background:var(--sub);color:var(--on-sub);font-family:var(--f-display);font-size:12px;font-weight:800;letter-spacing:.04em}
 .pro-band-deal{font-weight:700;color:var(--deal)}
@@ -570,4 +587,5 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
   .pro-band:hover .pro-band-art g{transform:none}
   .pro-band:hover .pb-stage{transform:rotateY(-14deg) rotateX(4deg)}
   .pro-band:hover .pb-still{transform:none}
+  .pro-band::after{display:none}
 }
