@@ -160,7 +160,7 @@ html[lang="en"] .hero h1{font-size:clamp(31px,6.2vw,104px);letter-spacing:-.05em
 @media(max-width:600px){.demo-lines{bottom:7%;gap:4px}.demo-line{padding:1px 8px 2px;border-radius:4px;white-space:normal;max-width:92%;text-align:center}.demo-tag{top:8px;left:10px;padding:1px 8px;font-size:10.5px}.player-bar{padding:10px 14px;gap:10px}}
 
 /* ---------- Services marquee ---------- */
-.services{margin-top:clamp(80px,12vw,150px);border-block:1px solid var(--line);overflow:hidden;position:relative}
+.services{margin-top:clamp(64px,8vw,104px);border-block:1px solid var(--line);overflow:hidden;position:relative}
 .services::before,.services::after{content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:2;pointer-events:none}
 .services::before{left:0;background:linear-gradient(90deg,var(--void),transparent)}
 .services::after{right:0;background:linear-gradient(-90deg,var(--void),transparent)}
@@ -189,8 +189,12 @@ html[lang="en"] .hero h1{font-size:clamp(31px,6.2vw,104px);letter-spacing:-.05em
 @media(max-width:1100px){.conds{grid-template-columns:1fr}}
 
 /* ---------- Section rhythm ---------- */
-.section{padding-block:clamp(110px,16vw,220px)}
-.h2{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.4vw,84px);line-height:1.06;letter-spacing:-.045em}
+/* One section rhythm (the design system's "uniform band spacing"): 128px above and below each band
+   at desktop, so two bands meet at 256px rather than the 440px voids the 220px padding left. */
+.section{padding-block:clamp(80px,9vw,128px)}
+/* One size for every section heading, a clear step below the hero (pricing used to be smaller than
+   the rest). */
+.h2{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,4.8vw,72px);line-height:1.06;letter-spacing:-.045em}
 html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .sub{margin-top:22px;max-width:30em;font-size:clamp(16px,1.4vw,19px);color:var(--mute)}
 .reveal{transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -296,6 +300,8 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .pro-band-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--mute)}
 .pro-band-tag{padding:2px 12px;border-radius:999px;background:var(--sub);color:var(--on-sub);font-family:var(--f-display);font-size:12px;font-weight:800;letter-spacing:.04em}
 .pro-band-t{margin-top:12px;font-family:var(--f-display);font-size:clamp(24px,2.6vw,36px);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+/* Every price figure on the page uses one number voice: the display face with tabular figures. */
+.pro-band-price,.plan .note{font-family:var(--f-display);font-variant-numeric:tabular-nums}
 .pro-band-price{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:15px;color:var(--mute)}
 .pro-band-price b{color:var(--sub);font-family:var(--f-display);font-size:1.15em}
 .pro-band-act{display:grid;justify-items:center;gap:10px;text-align:center}
@@ -350,7 +356,9 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
    at roughly 0.55-0.65x, close to the popup's real size, so its menu text lands at about 13-15px. */
 /* Feature 02: the blurred scene left of the burnt-in subtitles (none of the capture's own, oversized
    subtitle type is in the crop); the pair is set on top in HTML at subtitle scale. */
-.fm-subs img{width:288.288%;left:-20.270%;top:-143.2%}  /* subtitle-display.png 1280×800, crop 444×250 at 90,358 */
+/* The crop stops at x=500, short of the burnt-in yellow line's box (x≈506), so no sliver of it shows
+   at the right edge, and starts at x=96, inside the capture's rounded card. */
+.fm-subs img{width:316.832%;left:-23.762%;top:-161.056%}  /* subtitle-display.png 1280×800, crop 404×227.25 at 96,366 */
 .fm-cc img{width:146.296%;left:-.741%;top:-77.695%}  /* settings-screen.png 1580×1240, crop 1080×607.5 at 8,472 */
 
 /* Viz 1: the demo video loops like a GIF; the lines hide and come back, as with the keyboard toggle. */
@@ -439,7 +447,6 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 
 /* Pricing type scale, top down: the 33% ticket figure is the one large accent, the section heading
    and the plan prices sit a step below it, close to each other. */
-.plans-head .h2{font-size:clamp(30px,4.8vw,72px)}
 .plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--panel-gap);margin-top:var(--panel-gap)}
 .plan{position:relative;display:flex;flex-direction:column;gap:18px;padding:var(--panel-pad);border:1px solid var(--line);border-radius:var(--panel-r);background:var(--screen);overflow:hidden}
 .plan.pro{border-color:rgba(255,227,110,.45);background:radial-gradient(100% 70% at 100% 0%,rgba(255,227,110,.14),transparent 60%),var(--screen)}
@@ -478,7 +485,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 @media(max-width:900px){.faq-grid{grid-template-columns:1fr}.faq-grid .h2{position:static}}
 
 /* ---------- Last call ---------- */
-.last{position:relative;padding-block:clamp(120px,18vw,240px);text-align:center;overflow:hidden;isolation:isolate}
+.last{position:relative;padding-block:clamp(96px,11vw,160px);text-align:center;overflow:hidden;isolation:isolate}
 .last::before{content:"";position:absolute;left:50%;bottom:-40%;z-index:-1;width:min(1400px,160vw);aspect-ratio:2 / 1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,227,110,.28),rgba(var(--haze),.1) 55%,transparent);filter:blur(30px);animation:pulse 8s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.08);opacity:.8}}
 .last .h2 .cue-2{display:block;color:var(--sub)}
