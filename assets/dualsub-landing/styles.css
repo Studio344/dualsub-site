@@ -294,9 +294,12 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .pairs li:hover .dial{scale:1.04;box-shadow:0 0 80px -6px rgba(255,227,110,.5),0 0 0 1px rgba(255,227,110,.12)}
 @media(max-width:1200px){.pairs{grid-template-columns:1fr;gap:56px}.glyph{aspect-ratio:auto;height:200px}.dial{width:136px}.gp-subs{margin-bottom:38px}}
 
-/* Pro band: an early, quiet way to Pro right after the 20-minute panel, so buyers need not scroll to
-   the plans. Same facts and purchase URL as the SAVE33 ticket below; the plans section stays as is. */
-.pro-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(24px,4vw,64px);margin-top:clamp(48px,5vw,72px);padding:var(--panel-pad);border:1px solid rgba(255,227,110,.4);border-radius:var(--panel-r);background:radial-gradient(90% 140% at 0% 0%,rgba(255,227,110,.12),transparent 60%),var(--screen)}
+/* Pro band: an early, quiet way to Pro straight under the hero video (inside the first screen and a
+   half), so buyers need not scroll to the plans. Same width as the video so the two read as one
+   block; the marquee keeps its own gap below. Same facts and purchase URL as the SAVE33 ticket below;
+   the plans section stays as is. */
+.pro-band-wrap{max-width:1040px;text-align:left}
+.pro-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(24px,4vw,64px);margin-top:clamp(36px,4.5vw,64px);padding:var(--panel-pad);border:1px solid rgba(255,227,110,.4);border-radius:var(--panel-r);background:radial-gradient(90% 140% at 0% 0%,rgba(255,227,110,.12),transparent 60%),var(--screen)}
 .pro-band-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--mute)}
 .pro-band-tag{padding:2px 12px;border-radius:999px;background:var(--sub);color:var(--on-sub);font-family:var(--f-display);font-size:12px;font-weight:800;letter-spacing:.04em}
 .pro-band-t{margin-top:12px;font-family:var(--f-display);font-size:clamp(24px,2.6vw,36px);font-weight:800;line-height:1.2;letter-spacing:-.03em}
