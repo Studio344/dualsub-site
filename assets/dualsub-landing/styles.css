@@ -214,20 +214,37 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .js .pairs li:not(.is-in) .dial{--deg:0deg}
 @media(max-width:1200px){.pairs{grid-template-columns:1fr;gap:56px}.glyph{aspect-ratio:auto;height:200px}}
 
-/* ---------- Features bento ---------- */
+/* ---------- Features: one feature per stage ---------- */
 .features-head,.plans-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px}
-/* Two equal columns, four equal panels. Every screen inside uses the same 16:9 frame, so the
-   screens and the copy below them line up across each row. */
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--panel-gap);margin-top:var(--head-gap)}
-.tile{--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;gap:30px;padding:var(--panel-pad);border:1px solid var(--line);border-radius:var(--panel-r);background:var(--screen);overflow:hidden;isolation:isolate;transition:border-color .4s,transform .5s var(--ease)}
-.tile-n{display:block;margin-bottom:12px;font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sub)}
-.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,227,110,.10),transparent 45%);opacity:0;transition:opacity .4s}
-.tile:hover{border-color:rgba(255,255,255,.18)}
-.tile:hover::before{opacity:1}
-.tile h3{font-family:var(--f-display);font-size:clamp(22px,2.3vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.25}
-.tile p{margin-top:10px;max-width:34em;color:var(--mute);font-size:15px}
+/* Apple-style: each feature gets its own stage, stacked with a lot of air between them. The screen
+   is the hero of each stage; a large headline and a short line of copy sit with it.
+   - .feat-wide  → copy centred above a screen that spans the full .wrap measure (01, 04)
+   - .feat-split → copy and screen side by side on the shared 5:7 split; .feat-flip mirrors it (02, 03)
+   Each screen grows from 90% to full size as it scrolls up into view (--p from site.js, 0 → 1). */
+.feats{display:grid;gap:clamp(120px,14vw,200px);margin-top:var(--head-gap)}
+.feat{display:grid;gap:clamp(36px,4.5vw,64px)}
+.feat-n{display:block;margin-bottom:18px;font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--sub)}
+.feat h3{font-family:var(--f-display);font-weight:800;line-height:1.1;letter-spacing:-.04em}
+.feat p{margin-top:20px;max-width:34em;color:var(--mute);font-size:clamp(16px,1.35vw,19px)}
+.feat-wide .feat-copy{max-width:46em;margin-inline:auto;text-align:center}
+.feat-wide h3{font-size:clamp(30px,4.2vw,60px)}
+.feat-wide p{margin-inline:auto}
+.feat-split{grid-template-columns:var(--split);column-gap:var(--split-gap);align-items:center}
+.feat-split h3{font-size:clamp(28px,3.4vw,48px)}
+.feat-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat-flip .feat-copy{order:2}
+.feat-stage{--p:1;position:relative;transform-origin:50% 30%;transform:scale(calc(.9 + var(--p) * .1));opacity:calc(.3 + var(--p) * .7)}
+.js .feat-stage{--p:0}
+.feat-stage::before{content:"";position:absolute;inset:6% 8% -4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(110,123,255,.26),rgba(255,227,110,.10) 55%,transparent);filter:blur(50px);opacity:var(--p)}
+.feat-wide .fm{border-radius:22px}
 .viz{position:relative}
-@media(max-width:1100px){.bento{grid-template-columns:1fr}}
+@media(max-width:1100px){
+  .feat-split,.feat-flip{grid-template-columns:1fr}
+  .feat-flip .feat-copy{order:0}
+  .feat-wide .feat-copy{margin-inline:0;text-align:left}
+  .feat-wide p{margin-inline:0}
+  .feat-wide h3,.feat-split h3{font-size:clamp(28px,5.6vw,48px)}
+}
 
 /* Feature media: each card's picture sits in its own "screen" (window bar, light rim, black glass,
    inner shadow) so it reads as a capture, clearly separate from the card surface around it. */
@@ -248,7 +265,9 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 /* Viz 1: the demo video loops like a GIF; the lines hide and come back, as with the keyboard toggle. */
 .feat-video{width:100%;height:100%;object-fit:cover}
 .fm-video .vl-stack{position:absolute;left:0;right:0;bottom:24%;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
-.fm-video .vl{padding:3px 12px;border-radius:6px;background:rgba(0,0,0,.62);font-family:var(--f-jp);font-weight:700;font-size:clamp(14px,1.5vw,20px)}
+/* Overlay type is sized to the frame (cqw), so it stays in proportion on the full-width stage. */
+.fm-video{container-type:inline-size}
+.fm-video .vl{padding:.15em .6em;border-radius:6px;background:rgba(0,0,0,.62);font-family:var(--f-jp);font-weight:700;font-size:clamp(14px,2.4cqw,32px)}
 .fm-video .vl-1{color:#fff;animation:hide1 6s infinite}
 .fm-video .vl-2{color:var(--sub);animation:hide2 6s infinite}
 @keyframes hide1{0%,30%{opacity:1;filter:none}36%,62%{opacity:.08;filter:blur(6px)}68%,100%{opacity:1;filter:none}}
@@ -276,7 +295,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .orbit>span:nth-child(2){transform:rotate(0deg) translateX(21cqw)}
 .orbit>span:nth-child(3){transform:rotate(90deg) translateX(21cqw) rotate(-90deg)}
 .orbit>span:nth-child(4){transform:rotate(180deg) translateX(21cqw) rotate(-180deg)}
-.orbit b{position:absolute;left:0;top:0;translate:-50% -50%;padding:.35em .9em;border:1px solid rgba(255,227,110,.4);border-radius:999px;background:#0f1220;font-size:clamp(10px,1.9cqw,13px);font-weight:700;white-space:nowrap;color:var(--ink);animation:spin 28s linear infinite reverse}
+.orbit b{position:absolute;left:0;top:0;translate:-50% -50%;padding:.35em .9em;border:1px solid rgba(255,227,110,.4);border-radius:999px;background:#0f1220;font-size:clamp(10px,1.7cqw,20px);font-weight:700;white-space:nowrap;color:var(--ink);animation:spin 28s linear infinite reverse}
 @keyframes spin{to{rotate:360deg}}
 
 /* ---------- How it works ---------- */
@@ -391,4 +410,5 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
   .js .reveal:not(.is-in){opacity:1;transform:none}
   .stage{--p:1!important}
   .js .fill-line{--fill:1!important}
+  .feat-stage{--p:1!important}
 }

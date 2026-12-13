@@ -5,7 +5,7 @@
    - .stage        → --p 0..1 as the hero screen scrolls toward the middle (tilt flattens)
    - .fill-line    → --fill 0..1 as each statement line crosses the viewport
    - .header       → .is-scrolled after the first 40px
-   - .tile         → --mx / --my follow the pointer for the spotlight
+   - .feat-stage   → --p 0..1 as each feature screen rises into view (grows from 90% to full size)
    - .feat-video   → plays only while on screen; stays paused under reduced motion */
 (function () {
   'use strict';
@@ -20,10 +20,12 @@
     var stage = document.querySelector('.stage');
     var lines = Array.prototype.slice.call(document.querySelectorAll('.fill-line'));
     var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    var featStages = Array.prototype.slice.call(document.querySelectorAll('.feat-stage'));
 
     if (reduce || !('IntersectionObserver' in window)) {
       reveals.forEach(function (el) { el.classList.add('is-in'); });
       lines.forEach(function (el) { el.style.setProperty('--fill', '1'); });
+      featStages.forEach(function (el) { el.style.setProperty('--p', '1'); });
       if (stage) stage.style.setProperty('--p', '1');
     } else {
       var io = new IntersectionObserver(function (entries) {
@@ -49,6 +51,11 @@
         var b = lines[i].getBoundingClientRect();
         lines[i].style.setProperty('--fill', clamp((vh * 0.9 - b.top) / (vh * 0.45)).toFixed(3));
       }
+      for (var j = 0; j < featStages.length; j++) {
+        var f = featStages[j].getBoundingClientRect();
+        // 0 while the screen's top sits at the bottom edge, 1 once it has risen 55% of the viewport.
+        featStages[j].style.setProperty('--p', clamp((vh - f.top) / (vh * 0.55)).toFixed(3));
+      }
     }
     function onScroll() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -68,16 +75,6 @@
         });
       }, { threshold: 0.1 });
       featVideos.forEach(function (v) { vio.observe(v); });
-    }
-
-    if (!reduce && window.matchMedia('(hover: hover)').matches) {
-      Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (tile) {
-        tile.addEventListener('pointermove', function (ev) {
-          var r = tile.getBoundingClientRect();
-          tile.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-          tile.style.setProperty('--my', (ev.clientY - r.top) + 'px');
-        });
-      });
     }
   }
 
