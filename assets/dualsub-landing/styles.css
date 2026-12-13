@@ -298,7 +298,7 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
    note and above the video, so buyers need not scroll to the plans. Same 1040px measure as the video
    below so the band and the screen read as one column; it joins the hero load sequence after the
    note. Same facts and purchase URL as the SAVE33 ticket below; the plans section stays as is. */
-.pro-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(24px,4vw,64px);max-width:1040px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;animation:rise 1s .95s var(--ease) both;padding:var(--panel-pad);border:1px solid rgba(255,227,110,.4);border-radius:var(--panel-r);background:radial-gradient(90% 140% at 0% 0%,rgba(255,227,110,.12),transparent 60%),var(--screen)}
+.pro-band{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"copy art act";align-items:center;gap:20px clamp(24px,4vw,64px);max-width:1040px;margin:clamp(40px,5vw,64px) auto 0;text-align:left;animation:rise 1s .95s var(--ease) both;padding:var(--panel-pad);border:1px solid rgba(255,227,110,.4);border-radius:var(--panel-r);background:radial-gradient(90% 140% at 0% 0%,rgba(255,227,110,.12),transparent 60%),var(--screen)}
 .pro-band-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13.5px;color:var(--mute)}
 .pro-band-tag{padding:2px 12px;border-radius:999px;background:var(--sub);color:var(--on-sub);font-family:var(--f-display);font-size:12px;font-weight:800;letter-spacing:.04em}
 .pro-band-t{margin-top:12px;font-family:var(--f-display);font-size:clamp(24px,2.6vw,36px);font-weight:800;line-height:1.2;letter-spacing:-.03em}
@@ -309,7 +309,40 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
 .pro-band-act{display:grid;justify-items:center;gap:10px;text-align:center}
 .pro-band-more{font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,227,110,.6);text-underline-offset:4px}
 .pro-band-fine{font-size:12px;color:var(--mute)}
-@media(max-width:860px){.pro-band{grid-template-columns:1fr}.pro-band-act{justify-items:stretch}.pro-band-act .btn{white-space:normal}}
+.pro-band-copy{grid-area:copy}.pro-band-act{grid-area:act}
+/* Pro band illustration: a line-drawn screen carrying two subtitle lines (white + yellow),
+   two speech bubbles (A / あ) for the two languages, and an ∞ badge for "no daily limit".
+   It moves only on hover; reduced motion holds it still. */
+.pro-band-art{grid-area:art;width:clamp(170px,19vw,224px);color:var(--ink)}
+.pro-band-art svg{display:block;width:100%;height:auto;overflow:visible}
+.pro-band-art g,.pro-band-art circle{transition:transform .6s var(--ease)}
+.pb-tv rect,.pb-tv path{fill:none;stroke:rgba(245,243,236,.5);stroke-width:1.6;stroke-linecap:round}
+.pb-tv rect{fill:rgba(255,255,255,.025)}
+.pb-hill{fill:none;stroke:var(--dim);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.pb-sun{fill:none;stroke:rgba(255,227,110,.55);stroke-width:1.6}
+.pb-play circle{fill:rgba(7,8,12,.6);stroke:rgba(245,243,236,.7);stroke-width:1.6}
+.pb-play path{fill:var(--ink)}
+.pb-l1 rect{fill:rgba(245,243,236,.88)}
+.pb-l2 rect{fill:var(--sub)}
+.pb-b1 path{fill:var(--screen);stroke:rgba(245,243,236,.6);stroke-width:1.6;stroke-linejoin:round}
+.pb-b2 path{fill:var(--sub);stroke:var(--sub);stroke-width:1.6;stroke-linejoin:round}
+.pro-band-art text{font-family:var(--f-display);font-size:15px;font-weight:800;text-anchor:middle}
+.pb-b1 text{fill:var(--ink)}
+.pb-b2 text{fill:var(--on-sub);font-size:14px}
+.pb-inf circle{fill:var(--screen);stroke:var(--sub);stroke-width:1.8}
+.pb-inf path{fill:none;stroke:var(--sub);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pb-spark path{fill:rgba(255,227,110,.75)}
+.pb-inf{transform-origin:196px 132px}
+.pb-spark{transform-origin:130px 60px}
+.pro-band:hover .pb-b1{transform:translate(-2px,-4px)}
+.pro-band:hover .pb-b2{transform:translate(3px,-3px)}
+.pro-band:hover .pb-l1{transform:translateY(-2px)}
+.pro-band:hover .pb-l2{transform:translateY(2px)}
+.pro-band:hover .pb-sun{transform:translateY(-4px)}
+.pro-band:hover .pb-inf{transform:rotate(-8deg) scale(1.06)}
+.pro-band:hover .pb-spark{transform:scale(1.08)}
+@media(max-width:1000px){.pro-band{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy art" "act act"}.pro-band-act{justify-self:start;justify-items:start}}
+@media(max-width:860px){.pro-band{grid-template-columns:1fr;grid-template-areas:"art" "copy" "act"}.pro-band-art{width:180px}.pro-band-act{justify-self:stretch;justify-items:stretch}.pro-band-act .btn{white-space:normal}}
 
 /* ---------- Features: one feature per stage ---------- */
 .features-head,.plans-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px}
@@ -520,4 +553,5 @@ html[lang="en"] .h2{letter-spacing:-.05em;line-height:1}
   .feat-stage{--p:1!important}
   .pairs li:hover .glyph,.pairs li:hover .gp-subs,.gp-scene,.pairs li:hover .gp-scene{transform:none}
   .pairs li:hover .dial{scale:none}
+  .pro-band:hover .pro-band-art g,.pro-band:hover .pro-band-art circle{transform:none}
 }
