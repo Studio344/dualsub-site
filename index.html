@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="好きな動画を、2つの言語で。Dual SubtitlesはPrime Video・Netflix・YouTube・Disney+で、利用可能な字幕言語から選んだ2つを同時表示するデスクトップ向け拡張機能。まずは毎日20分、無料で試せます。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#07080c"><title>Dual Subtitles —好きな動画を、2つの言語で。</title>
 <link rel="canonical" href="https://studio344.github.io/dualsub-site/">
 <link rel="alternate" hreflang="ja" href="https://studio344.github.io/dualsub-site/"><link rel="alternate" hreflang="en" href="https://studio344.github.io/dualsub-site/en/"><link rel="alternate" hreflang="x-default" href="https://studio344.github.io/dualsub-site/">
@@ -15,13 +15,8 @@
 <link rel="stylesheet" href="./assets/dualsub-landing/styles.css?v=20261214">
 <script src="./assets/dualsub-landing/site.js"></script>
 <!-- Google Analytics -->
+<script src="./assets/dualsub-landing/ga.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CR8FSYTVY6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-CR8FSYTVY6');
-</script>
 </head>
 <body data-page="dual-subtitles">
 <a class="skip" href="#main-content">本文へ移動</a>
